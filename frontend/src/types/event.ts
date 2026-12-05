@@ -14,34 +14,37 @@ export interface Event {
   id: string;
   title: string;
   date: string;
+  time?: string;
   location: string;
   description: string;
   category: Category;
   publishedAt: string;
+  imageUrl?: string;
 }
 
 export const CATEGORY_LABELS: Record<Category, string> = {
-  concert: 'Концерт',
-  lecture: 'Лекция',
-  exhibition: 'Выставка',
-  sport: 'Спорт',
-  theater: 'Театр',
-  cinema: 'Кино',
-  festival: 'Фестиваль',
-  workshop: 'Мастер-класс',
-  meetup: 'Встреча',
-  charity: 'Благотворительность',
+  concert: 'КОНЦЕРТ',
+  lecture: 'ЛЕКЦИЯ',
+  exhibition: 'ВЫСТАВКА',
+  sport: 'СПОРТ',
+  theater: 'ТЕАТР',
+  cinema: 'КИНО',
+  festival: 'ФЕСТИВАЛЬ',
+  workshop: 'МАСТЕР-КЛАСС',
+  meetup: 'ВСТРЕЧА',
+  charity: 'БЛАГОТВОРИТЕЛЬНОСТЬ',
 };
 
+// Разные цвета для разных категорий (используем палитру из UI Kit)
 export const CATEGORY_COLORS: Record<Category, string> = {
-  concert: 'bg-purple-100 text-purple-700',
-  lecture: 'bg-blue-100 text-blue-700',
-  exhibition: 'bg-amber-100 text-amber-700',
-  sport: 'bg-green-100 text-green-700',
-  theater: 'bg-rose-100 text-rose-700',
-  cinema: 'bg-indigo-100 text-indigo-700',
-  festival: 'bg-orange-100 text-orange-700',
-  workshop: 'bg-teal-100 text-teal-700',
-  meetup: 'bg-cyan-100 text-cyan-700',
-  charity: 'bg-pink-100 text-pink-700',
+  concert: 'bg-brand text-white',                    // Тёмно-фиолетовый фон, белый текст
+  exhibition: 'bg-lavender text-brand',              // Лавандовый фон, фиолетовый текст
+  lecture: 'bg-mint text-green-800',                 // Мятный фон, тёмно-зелёный текст
+  sport: 'bg-mint text-green-800',                   // Мятный фон
+  theater: 'bg-coral text-red-800',                  // Коралловый фон, тёмно-красный текст
+  cinema: 'bg-lavender text-brand',                  // Лавандовый фон
+  festival: 'bg-butter text-amber-800',              // Масляный фон, тёмно-янтарный текст
+  workshop: 'bg-mint text-green-800',                // Мятный фон
+  meetup: 'bg-lavender text-brand',                  // Лавандовый фон
+  charity: 'bg-coral text-red-800',                  // Коралловый фон
 };
