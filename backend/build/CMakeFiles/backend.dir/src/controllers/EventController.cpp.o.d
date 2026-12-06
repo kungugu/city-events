@@ -350,4 +350,36 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o: \
  /usr/local/include/drogon/nosql/RedisException.h \
  /usr/local/include/drogon/nosql/RedisSubscriber.h \
  /usr/local/include/trantor/net/Resolver.h \
+ /usr/local/include/drogon/drogon.h \
+ /usr/local/include/drogon/HttpClient.h \
+ /usr/local/include/drogon/HttpSimpleController.h \
+ /usr/local/include/drogon/plugins/SecureSSLRedirector.h \
+ /usr/include/c++/15/regex /usr/include/c++/15/bitset \
+ /usr/include/c++/15/bits/regex_constants.h \
+ /usr/include/c++/15/bits/regex_error.h \
+ /usr/include/c++/15/bits/regex_automaton.h \
+ /usr/include/c++/15/bits/regex_automaton.tcc \
+ /usr/include/c++/15/bits/regex_scanner.h \
+ /usr/include/c++/15/bits/regex_scanner.tcc \
+ /usr/include/c++/15/bits/regex_compiler.h \
+ /usr/include/c++/15/bits/regex_compiler.tcc \
+ /usr/include/c++/15/bits/regex.h /usr/include/c++/15/bits/regex.tcc \
+ /usr/include/c++/15/bits/regex_executor.h \
+ /usr/include/c++/15/bits/regex_executor.tcc \
+ /usr/local/include/drogon/plugins/AccessLogger.h \
+ /usr/local/include/trantor/utils/AsyncFileLogger.h \
+ /usr/local/include/drogon/plugins/RealIpResolver.h \
+ /usr/local/include/drogon/plugins/Hodor.h \
+ /usr/local/include/drogon/RateLimiter.h \
+ /usr/local/include/drogon/plugins/SlashRemover.h \
+ /usr/include/jsoncpp/json/value.h \
+ /usr/local/include/drogon/plugins/GlobalFilters.h \
+ /usr/local/include/drogon/plugins/PromExporter.h \
+ /usr/local/include/drogon/utils/monitoring/Registry.h \
+ /usr/local/include/drogon/utils/monitoring/Collector.h \
+ /usr/local/include/drogon/utils/monitoring/Sample.h \
+ /usr/local/include/drogon/utils/monitoring/Metric.h \
+ /usr/local/include/drogon/IntranetIpFilter.h \
+ /usr/local/include/drogon/LocalHostFilter.h \
+ /usr/local/include/drogon/IOThreadStorage.h \
  /usr/include/jsoncpp/json/json.h
