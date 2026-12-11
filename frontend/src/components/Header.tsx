@@ -2,13 +2,14 @@ import { MapPin, Plus } from 'lucide-react';
 
 interface HeaderProps {
   onAddEvent: () => void;
+  onAbout: () => void;
+  onHome: () => void;
 }
 
-export default function Header({ onAddEvent }: HeaderProps) {
+export default function Header({ onAddEvent, onAbout, onHome }: HeaderProps) {
   return (
     <header className="border-b border-border bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        {/* Логотип */}
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-lg font-bold text-white">
             А
@@ -23,17 +24,21 @@ export default function Header({ onAddEvent }: HeaderProps) {
           </div>
         </div>
 
-        {/* Навигация */}
         <nav className="hidden items-center gap-8 md:flex">
-          <a href="#" className="text-sm font-medium text-brand">
+          <button
+            onClick={onHome}
+            className="text-sm font-medium text-brand hover:text-brand-hover transition-colors"
+          >
             Все события
-          </a>
-          <a href="#" className="text-sm font-medium text-muted hover:text-primary-text transition-colors">
+          </button>
+          <button
+            onClick={onAbout}
+            className="text-sm font-medium text-muted hover:text-primary-text transition-colors"
+          >
             О проекте
-          </a>
+          </button>
         </nav>
 
-        {/* Кнопки */}
         <div className="flex items-center gap-3">
           <button
             onClick={onAddEvent}

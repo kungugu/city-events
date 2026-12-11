@@ -8,6 +8,7 @@ import EventDetail from './components/EventDetail';
 import EventFilters from './components/EventFilters';
 import EventForm from './components/EventForm';
 import ConfirmModal from './components/ConfirmModal';
+import About from './components/About';
 
 interface FilterState {
   category: string;
@@ -18,18 +19,17 @@ interface FilterState {
 }
 
 function App() {
+  const [currentPage, setCurrentPage] = useState<'home' | 'about'>('home');
   const [selectedEventId, setSelectedEventId] = useState<number | null>(null);
   const [events, setEvents] = useState<Event[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Состояния для форм
   const [showForm, setShowForm] = useState(false);
   const [editingEvent, setEditingEvent] = useState<Event | undefined>(undefined);
   const [formLoading, setFormLoading] = useState(false);
 
-  // Состояние для модалки подтверждения удаления
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deletingEventId, setDeletingEventId] = useState<number | null>(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
@@ -51,6 +51,8 @@ function App() {
 
   // Загрузка мероприятий при изменении фильтров
   useEffect(() => {
+    if (currentPage !== 'home') return;
+
     setLoading(true);
     setError(null);
 
@@ -69,7 +71,7 @@ function App() {
         setError(err.message);
         setLoading(false);
       });
-  }, [filters]);
+  }, [filters, currentPage]);
 
   // Инициализация фильтров из URL
   useEffect(() => {
@@ -97,7 +99,6 @@ function App() {
     window.history.replaceState(null, '', newUrl);
   };
 
-  // Обработчик создания/редактирования
   const handleFormSubmit = async (data: {
     title: string;
     description: string;
@@ -114,7 +115,6 @@ function App() {
       }
       setShowForm(false);
       setEditingEvent(undefined);
-      // Перезагружаем список мероприятий
       const updatedEvents = await fetchEvents({
         category: filters.category || undefined,
         from: filters.from || undefined,
@@ -131,7 +131,6 @@ function App() {
     }
   };
 
-  // Обработчик удаления
   const handleDeleteConfirm = async () => {
     if (!deletingEventId) return;
 
@@ -141,7 +140,6 @@ function App() {
       setShowDeleteConfirm(false);
       setDeletingEventId(null);
       setSelectedEventId(null);
-      // Перезагружаем список
       const updatedEvents = await fetchEvents({
         category: filters.category || undefined,
         from: filters.from || undefined,
@@ -160,12 +158,40 @@ function App() {
 
   const selectedEvent = events.find((e) => e.id === selectedEventId) || null;
 
+  // Если страница "О проекте" — рендерим только About, но внутри общего layout
+  if (currentPage === 'about') {
+    return (
+      <div className="min-h-screen bg-warm-bg">
+        <Header
+          onAddEvent={() => {
+            setEditingEvent(undefined);
+            setShowForm(true);
+          }}
+          onAbout={() => setCurrentPage('about')}
+          onHome={() => setCurrentPage('home')}
+        />
+        <About onBack={() => setCurrentPage('home')} />
+        <footer className="border-t border-border bg-white">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-6 text-xs text-muted-light md:flex-row">
+            <span>© АфишаГорода — Открывай свой город заново</span>
+            <span>События меняются — впечатления остаются</span>
+          </div>
+        </footer>
+      </div>
+    );
+  }
+
+  // Главная страница
   return (
     <div className="min-h-screen bg-warm-bg">
-      <Header onAddEvent={() => {
-        setEditingEvent(undefined);
-        setShowForm(true);
-      }} />
+      <Header
+        onAddEvent={() => {
+          setEditingEvent(undefined);
+          setShowForm(true);
+        }}
+        onAbout={() => setCurrentPage('about')}
+        onHome={() => setCurrentPage('home')}
+      />
       <Hero />
 
       <EventFilters
@@ -226,7 +252,6 @@ function App() {
         </div>
       </footer>
 
-      {/* Модалка деталей мероприятия */}
       {selectedEvent && (
         <EventDetail
           event={selectedEvent}
@@ -243,7 +268,6 @@ function App() {
         />
       )}
 
-      {/* Форма создания/редактирования */}
       {showForm && (
         <EventForm
           categories={categories}
@@ -257,7 +281,6 @@ function App() {
         />
       )}
 
-      {/* Модалка подтверждения удаления */}
       {showDeleteConfirm && (
         <ConfirmModal
           title="Удалить мероприятие?"
