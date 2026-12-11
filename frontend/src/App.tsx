@@ -159,27 +159,28 @@ function App() {
   const selectedEvent = events.find((e) => e.id === selectedEventId) || null;
 
   // Если страница "О проекте" — рендерим только About, но внутри общего layout
-  if (currentPage === 'about') {
-    return (
-      <div className="min-h-screen bg-warm-bg">
-        <Header
-          onAddEvent={() => {
-            setEditingEvent(undefined);
-            setShowForm(true);
-          }}
-          onAbout={() => setCurrentPage('about')}
-          onHome={() => setCurrentPage('home')}
-        />
-        <About onBack={() => setCurrentPage('home')} />
-        <footer className="border-t border-border bg-white">
-          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-6 text-xs text-muted-light md:flex-row">
-            <span>© АфишаГорода — Открывай свой город заново</span>
-            <span>События меняются — впечатления остаются</span>
-          </div>
-        </footer>
-      </div>
-    );
-  }
+    if (currentPage === 'about') {
+      return (
+        <div className="min-h-screen bg-warm-bg">
+          <Header
+            onAddEvent={() => {
+              setEditingEvent(undefined);
+              setShowForm(true);
+            }}
+            onAbout={() => setCurrentPage('about')}
+            onHome={() => setCurrentPage('home')}
+            showActions={false}  // <-- СКРЫВАЕМ КНОПКИ
+          />
+          <About onBack={() => setCurrentPage('home')} />
+          <footer className="border-t border-border bg-white">
+            <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-6 text-xs text-muted-light md:flex-row">
+              <span>© АфишаГорода — Открывай свой город заново</span>
+              <span>События меняются — впечатления остаются</span>
+            </div>
+          </footer>
+        </div>
+      );
+    }
 
   // Главная страница
   return (
