@@ -1,50 +1,51 @@
-export type Category =
-  | 'concert'
-  | 'lecture'
-  | 'exhibition'
-  | 'sport'
-  | 'theater'
-  | 'cinema'
-  | 'festival'
-  | 'workshop'
-  | 'meetup'
-  | 'charity';
+// src/types/event.ts
 
-export interface Event {
-  id: string;
-  title: string;
-  date: string;
-  time?: string;
-  location: string;
-  description: string;
-  category: Category;
-  publishedAt: string;
-  imageUrl?: string;
+// Интерфейсы, которые точно совпадают с тем, что присылает бэкенд (C++ Drogon)
+export interface Category {
+  id: number;
+  name: string;
 }
 
-export const CATEGORY_LABELS: Record<Category, string> = {
-  concert: 'КОНЦЕРТ',
-  lecture: 'ЛЕКЦИЯ',
-  exhibition: 'ВЫСТАВКА',
-  sport: 'СПОРТ',
-  theater: 'ТЕАТР',
-  cinema: 'КИНО',
-  festival: 'ФЕСТИВАЛЬ',
-  workshop: 'МАСТЕР-КЛАСС',
-  meetup: 'ВСТРЕЧА',
-  charity: 'БЛАГОТВОРИТЕЛЬНОСТЬ',
+export interface Event {
+  id: number;
+  title: string;
+  description: string;
+  place: string;              // в бэкенде поле называется place (а не location)
+  category_id: number | null;
+  category: string;           // бэкенд возвращает строку, например "Музыка" или "Бэкенд"
+  starts_at: string;          // ISO 8601 с таймзоной (например, "2026-12-09T10:00:00Z")
+  created_at: string;
+}
+
+// Для форм создания/редактирования (только то, что нужно отправлять на бэк)
+export interface EventFormData {
+  title: string;
+  description: string;
+  place: string;
+  category_id: number;
+  starts_at: string;  // формат: "2026-12-11T10:00:00Z"
+}
+
+// Цвета бейджей. Так как бэкенд возвращает русские названия,
+// мы привязываемся к ним. Если бэкендер добавит новые категории,
+// они получат цвет по умолчанию.
+export const CATEGORY_COLORS: Record<string, string> = {
+  'Музыка': 'bg-brand text-white',
+  'Бэкенд': 'bg-lavender text-brand',
+  'Спорт': 'bg-mint text-green-800',
+  'Лекция': 'bg-mint text-green-800',
+  'Выставка': 'bg-lavender text-brand',
+  'Театр': 'bg-coral text-red-800',
+  'Кино': 'bg-lavender text-brand',
+  'Фестиваль': 'bg-butter text-amber-800',
+  'Мастер-класс': 'bg-mint text-green-800',
+  'Встреча': 'bg-lavender text-brand',
+  'Благотворительность': 'bg-coral text-red-800',
 };
 
-// Разные цвета для разных категорий (используем палитру из UI Kit)
-export const CATEGORY_COLORS: Record<Category, string> = {
-  concert: 'bg-brand text-white',                    // Тёмно-фиолетовый фон, белый текст
-  exhibition: 'bg-lavender text-brand',              // Лавандовый фон, фиолетовый текст
-  lecture: 'bg-mint text-green-800',                 // Мятный фон, тёмно-зелёный текст
-  sport: 'bg-mint text-green-800',                   // Мятный фон
-  theater: 'bg-coral text-red-800',                  // Коралловый фон, тёмно-красный текст
-  cinema: 'bg-lavender text-brand',                  // Лавандовый фон
-  festival: 'bg-butter text-amber-800',              // Масляный фон, тёмно-янтарный текст
-  workshop: 'bg-mint text-green-800',                // Мятный фон
-  meetup: 'bg-lavender text-brand',                  // Лавандовый фон
-  charity: 'bg-coral text-red-800',                  // Коралловый фон
-};
+export const DEFAULT_CATEGORY_COLOR = 'bg-lavender text-brand';
+
+// Удобная функция, чтобы не дублировать логику с фоллбэком в компонентах
+export function getCategoryColor(categoryName: string): string {
+  return CATEGORY_COLORS[categoryName] || DEFAULT_CATEGORY_COLOR;
+}

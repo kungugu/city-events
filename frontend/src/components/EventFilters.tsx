@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
-import { CATEGORY_LABELS } from '../types/event';
+import { Category } from '../types/event';
 import { ArrowUp, ArrowDown, RotateCcw } from 'lucide-react';
 
 interface FilterState {
   category: string;
-  dateFrom: string;
-  dateTo: string;
+  from: string;
+  to: string;
   upcoming: boolean;
   sort: 'asc' | 'desc';
 }
@@ -13,9 +13,10 @@ interface FilterState {
 interface EventFiltersProps {
   initialFilters: FilterState;
   onApply: (newFilters: FilterState) => void;
+  categories: Category[];  // <-- категории с бэка
 }
 
-export default function EventFilters({ initialFilters, onApply }: EventFiltersProps) {
+export default function EventFilters({ initialFilters, onApply, categories }: EventFiltersProps) {
   const [draft, setDraft] = useState<FilterState>(initialFilters);
 
   useEffect(() => {
@@ -27,10 +28,10 @@ export default function EventFilters({ initialFilters, onApply }: EventFiltersPr
       const next = { ...prev, ...updates };
       if (updates.upcoming !== undefined) {
         if (next.upcoming) {
-          next.dateFrom = '';
-          next.dateTo = '';
+          next.from = '';
+          next.to = '';
         }
-      } else if (updates.dateFrom !== undefined || updates.dateTo !== undefined) {
+      } else if (updates.from !== undefined || updates.to !== undefined) {
         next.upcoming = false;
       }
       return next;
@@ -42,8 +43,8 @@ export default function EventFilters({ initialFilters, onApply }: EventFiltersPr
   const handleReset = () => {
     const defaultFilters: FilterState = {
       category: '',
-      dateFrom: '',
-      dateTo: '',
+      from: '',
+      to: '',
       upcoming: false,
       sort: 'asc',
     };
@@ -54,7 +55,6 @@ export default function EventFilters({ initialFilters, onApply }: EventFiltersPr
   return (
     <section className="border-b border-border bg-white">
       <div className="mx-auto max-w-6xl px-6 py-6">
-        {/* Заголовок панели */}
         <div className="mb-4 flex items-start justify-between">
           <div>
             <h2 className="text-lg font-bold text-primary-text">Найди своё событие</h2>
@@ -65,9 +65,7 @@ export default function EventFilters({ initialFilters, onApply }: EventFiltersPr
           </span>
         </div>
 
-        {/* Поля фильтров */}
         <div className="grid grid-cols-1 gap-3 md:grid-cols-5">
-          {/* Категория */}
           <div className="flex flex-col gap-1">
             <label className="text-xs font-semibold uppercase tracking-wide text-muted-light">
               Категория
@@ -78,43 +76,40 @@ export default function EventFilters({ initialFilters, onApply }: EventFiltersPr
               className="rounded-lg border border-border bg-warm-bg px-3 py-2 text-sm text-primary-text focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
             >
               <option value="">Все категории</option>
-              {Object.entries(CATEGORY_LABELS).map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
+              {categories.map((cat) => (
+                <option key={cat.id} value={String(cat.id)}>
+                  {cat.name}
                 </option>
               ))}
             </select>
           </div>
 
-          {/* Дата с */}
           <div className="flex flex-col gap-1">
             <label className="text-xs font-semibold uppercase tracking-wide text-muted-light">
               Дата с
             </label>
             <input
               type="date"
-              value={draft.dateFrom}
+              value={draft.from}
               disabled={draft.upcoming}
-              onChange={(e) => handleChange({ dateFrom: e.target.value })}
+              onChange={(e) => handleChange({ from: e.target.value })}
               className="rounded-lg border border-border bg-warm-bg px-3 py-2 text-sm text-primary-text disabled:opacity-50 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
             />
           </div>
 
-          {/* Дата по */}
           <div className="flex flex-col gap-1">
             <label className="text-xs font-semibold uppercase tracking-wide text-muted-light">
               Дата по
             </label>
             <input
               type="date"
-              value={draft.dateTo}
+              value={draft.to}
               disabled={draft.upcoming}
-              onChange={(e) => handleChange({ dateTo: e.target.value })}
+              onChange={(e) => handleChange({ to: e.target.value })}
               className="rounded-lg border border-border bg-warm-bg px-3 py-2 text-sm text-primary-text disabled:opacity-50 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
             />
           </div>
 
-          {/* Только предстоящие */}
           <div className="flex items-end">
             <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-warm-bg px-3 py-2 transition-colors hover:bg-lavender">
               <input
@@ -129,7 +124,6 @@ export default function EventFilters({ initialFilters, onApply }: EventFiltersPr
             </label>
           </div>
 
-          {/* Кнопка "Показать" */}
           <div className="flex items-end">
             <button
               type="button"
@@ -142,7 +136,6 @@ export default function EventFilters({ initialFilters, onApply }: EventFiltersPr
           </div>
         </div>
 
-        {/* Сортировка и сброс */}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
           <div className="flex items-center gap-2 text-sm text-muted">
             <span className="font-medium">Сортировка:</span>
