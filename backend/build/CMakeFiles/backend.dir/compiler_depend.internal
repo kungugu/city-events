@@ -101,6 +101,18 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o
  /usr/include/c++/15/bits/ranges_uninitialized.h
  /usr/include/c++/15/bits/ranges_util.h
  /usr/include/c++/15/bits/refwrap.h
+ /usr/include/c++/15/bits/regex.h
+ /usr/include/c++/15/bits/regex.tcc
+ /usr/include/c++/15/bits/regex_automaton.h
+ /usr/include/c++/15/bits/regex_automaton.tcc
+ /usr/include/c++/15/bits/regex_compiler.h
+ /usr/include/c++/15/bits/regex_compiler.tcc
+ /usr/include/c++/15/bits/regex_constants.h
+ /usr/include/c++/15/bits/regex_error.h
+ /usr/include/c++/15/bits/regex_executor.h
+ /usr/include/c++/15/bits/regex_executor.tcc
+ /usr/include/c++/15/bits/regex_scanner.h
+ /usr/include/c++/15/bits/regex_scanner.tcc
  /usr/include/c++/15/bits/requires_hosted.h
  /usr/include/c++/15/bits/semaphore_base.h
  /usr/include/c++/15/bits/shared_ptr.h
@@ -152,6 +164,7 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o
  /usr/include/c++/15/bits/utility.h
  /usr/include/c++/15/bits/vector.tcc
  /usr/include/c++/15/bits/version.h
+ /usr/include/c++/15/bitset
  /usr/include/c++/15/cassert
  /usr/include/c++/15/cctype
  /usr/include/c++/15/cerrno
@@ -211,6 +224,7 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o
  /usr/include/c++/15/queue
  /usr/include/c++/15/ranges
  /usr/include/c++/15/ratio
+ /usr/include/c++/15/regex
  /usr/include/c++/15/semaphore
  /usr/include/c++/15/set
  /usr/include/c++/15/span
@@ -396,18 +410,25 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o
  /usr/local/include/drogon/DrTemplateBase.h
  /usr/local/include/drogon/HttpAppFramework.h
  /usr/local/include/drogon/HttpBinder.h
+ /usr/local/include/drogon/HttpClient.h
  /usr/local/include/drogon/HttpController.h
  /usr/local/include/drogon/HttpFilter.h
  /usr/local/include/drogon/HttpMiddleware.h
  /usr/local/include/drogon/HttpRequest.h
  /usr/local/include/drogon/HttpResponse.h
+ /usr/local/include/drogon/HttpSimpleController.h
  /usr/local/include/drogon/HttpTypes.h
  /usr/local/include/drogon/HttpViewData.h
+ /usr/local/include/drogon/IOThreadStorage.h
+ /usr/local/include/drogon/IntranetIpFilter.h
+ /usr/local/include/drogon/LocalHostFilter.h
  /usr/local/include/drogon/MultiPart.h
  /usr/local/include/drogon/NotFound.h
+ /usr/local/include/drogon/RateLimiter.h
  /usr/local/include/drogon/RequestStream.h
  /usr/local/include/drogon/Session.h
  /usr/local/include/drogon/UploadFile.h
+ /usr/local/include/drogon/drogon.h
  /usr/local/include/drogon/drogon_callbacks.h
  /usr/local/include/drogon/exports.h
  /usr/local/include/drogon/nosql/RedisClient.h
@@ -426,11 +447,22 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o
  /usr/local/include/drogon/orm/Row.h
  /usr/local/include/drogon/orm/RowIterator.h
  /usr/local/include/drogon/orm/SqlBinder.h
+ /usr/local/include/drogon/plugins/AccessLogger.h
+ /usr/local/include/drogon/plugins/GlobalFilters.h
+ /usr/local/include/drogon/plugins/Hodor.h
  /usr/local/include/drogon/plugins/Plugin.h
+ /usr/local/include/drogon/plugins/PromExporter.h
+ /usr/local/include/drogon/plugins/RealIpResolver.h
+ /usr/local/include/drogon/plugins/SecureSSLRedirector.h
+ /usr/local/include/drogon/plugins/SlashRemover.h
  /usr/local/include/drogon/utils/FunctionTraits.h
  /usr/local/include/drogon/utils/HttpConstraint.h
  /usr/local/include/drogon/utils/Utilities.h
  /usr/local/include/drogon/utils/coroutine.h
+ /usr/local/include/drogon/utils/monitoring/Collector.h
+ /usr/local/include/drogon/utils/monitoring/Metric.h
+ /usr/local/include/drogon/utils/monitoring/Registry.h
+ /usr/local/include/drogon/utils/monitoring/Sample.h
  /usr/local/include/trantor/exports.h
  /usr/local/include/trantor/net/AsyncStream.h
  /usr/local/include/trantor/net/Certificate.h
@@ -440,6 +472,7 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o
  /usr/local/include/trantor/net/TLSPolicy.h
  /usr/local/include/trantor/net/TcpConnection.h
  /usr/local/include/trantor/net/callbacks.h
+ /usr/local/include/trantor/utils/AsyncFileLogger.h
  /usr/local/include/trantor/utils/Date.h
  /usr/local/include/trantor/utils/Funcs.h
  /usr/local/include/trantor/utils/LockFreeQueue.h

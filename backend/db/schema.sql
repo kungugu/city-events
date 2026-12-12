@@ -1,3 +1,6 @@
+DROP TABLE IF EXISTS events;
+DROP TABLE IF EXISTS categories;
+
 CREATE TABLE categories (
     id   SERIAL PRIMARY KEY,
     name TEXT NOT NULL UNIQUE
@@ -5,14 +8,48 @@ CREATE TABLE categories (
 
 CREATE TABLE events (
     id          SERIAL PRIMARY KEY,
-    title       TEXT NOT NULL,
-    description TEXT,
-    place       TEXT,
-    category_id INT REFERENCES categories(id),
+    title       TEXT NOT NULL CHECK (char_length(title) BETWEEN 1 AND 200),
+    description TEXT CHECK (char_length(description) <= 2000),
+    place       TEXT NOT NULL CHECK (char_length(place) BETWEEN 1 AND 200),
+    category_id INT NOT NULL REFERENCES categories(id),
     starts_at   TIMESTAMPTZ NOT NULL,
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-INSERT INTO categories (name) VALUES ('Бэкенд'), ('Музыка'), ('Спорт');
-INSERT INTO events (title, place, category_id, starts_at)
-VALUES ('Сходка любителей бэкенда на c++', 'Кронва', 1, now() + interval '3 days');
+INSERT INTO categories (name) VALUES
+ ('Бэкенд'), ('Музыка'), ('Спорт'), ('Лекция'), ('Выставка'),
+ ('Театр'), ('Кино'), ('Мастер-класс'), ('Фестиваль');
+
+WITH t AS (SELECT (now() AT TIME ZONE 'Europe/Moscow')::date AS today)
+INSERT INTO events (title, description, place, category_id, starts_at)
+SELECT v.title, v.description, v.place, v.category_id,
+       ((t.today + v.off) + make_time(v.hour, 0, 0)) AT TIME ZONE 'Europe/Moscow'
+FROM t, (VALUES
+ -- прошлое
+ ('Хакатон по C++',          'Командный хакатон',        'Коворкинг Точка',   1, -30, 10),
+ ('Джазовый вечер',          'Живой джаз',               'Дом культуры',      2, -14, 19),
+ ('Лекция о базах данных',   'Введение в PostgreSQL',    'Аудитория 301',     4,  -7, 18),
+ ('Забег в парке',           'Забег на 5 км',            'Парк Победы',       3,  -3, 9),
+ ('Выставка фотографии',     'Городские пейзажи',        'Галерея Свет',      5,  -1, 12),
+ ('Показ короткометражек',   'Студенческое кино',        'Кинозал ИТМО',      7,  -1, 20),
+ -- сегодня (граница)
+ ('Утренняя йога',           'Занятие на открытом воздухе', 'Парк у реки',    3,   0, 7),
+ ('Лекция про алгоритмы',    'Сортировки и поиск',       'Аудитория 205',     4,   0, 15),
+ ('Вечерний концерт',        'Камерная музыка',          'Филармония',        2,   0, 21),
+ -- будущее
+ ('Сходка любителей бэкенда','Обсуждение Drogon',        'Коворкинг Точка',   1,   1, 19),
+ ('Спектакль «Ревизор»',     'Классическая постановка',  'Городской театр',   6,   2, 19),
+ ('Мастер-класс по керамике','Для начинающих',           'Студия Глина',      8,   3, 14),
+ ('Лекция о машинном обучении','Основы ML',              'Аудитория 301',     4,   5, 18),
+ ('Футбол во дворе',         'Любительский матч',        'Стадион Заря',      3,   7, 17),
+ ('Лекция по сетям',         'Как устроен HTTP',         'Аудитория 205',     4,   7, 16),
+ ('Рок-фестиваль',           'Три сцены',                'Парк Горького',     9,  10, 14),
+ ('Выставка графики',        'Современные художники',    'Галерея Свет',      5,  14, 11),
+ ('Лекция о безопасности',   'SQL-инъекции',             'Аудитория 301',     4,  14, 18),
+ ('Кинопоказ классики',      'Ночь старого кино',        'Киноклуб',          7,  20, 21),
+ ('Мастер-класс по рисованию','Акварель',                'Арт-студия',        8,  30, 13),
+ ('Турнир по шахматам',      'Открытый турнир',          'Дом шахмат',        3,  45, 10),
+ ('Электронная музыка',      'Живой сет',                'Клуб Ритм',         2,  45, 22),
+ ('Лекция об архитектуре ПО','Паттерны проектирования',  'Аудитория 301',     4,  60, 18),
+ ('Городской фестиваль',     'Еда, музыка, ярмарка',     'Площадь Победы',    9,  90, 12)
+) AS v(title, description, place, category_id, off, hour);
