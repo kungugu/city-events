@@ -1,3 +1,4 @@
 backend/build/
 backend/config.json
 config.for-dev.json
+backend/city-events-backend.tar

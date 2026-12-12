@@ -100,6 +100,18 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o: /home/kungugu/city
   /usr/include/c++/15/bits/ranges_uninitialized.h \
   /usr/include/c++/15/bits/ranges_util.h \
   /usr/include/c++/15/bits/refwrap.h \
+  /usr/include/c++/15/bits/regex.h \
+  /usr/include/c++/15/bits/regex.tcc \
+  /usr/include/c++/15/bits/regex_automaton.h \
+  /usr/include/c++/15/bits/regex_automaton.tcc \
+  /usr/include/c++/15/bits/regex_compiler.h \
+  /usr/include/c++/15/bits/regex_compiler.tcc \
+  /usr/include/c++/15/bits/regex_constants.h \
+  /usr/include/c++/15/bits/regex_error.h \
+  /usr/include/c++/15/bits/regex_executor.h \
+  /usr/include/c++/15/bits/regex_executor.tcc \
+  /usr/include/c++/15/bits/regex_scanner.h \
+  /usr/include/c++/15/bits/regex_scanner.tcc \
   /usr/include/c++/15/bits/requires_hosted.h \
   /usr/include/c++/15/bits/semaphore_base.h \
   /usr/include/c++/15/bits/shared_ptr.h \
@@ -151,6 +163,7 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o: /home/kungugu/city
   /usr/include/c++/15/bits/utility.h \
   /usr/include/c++/15/bits/vector.tcc \
   /usr/include/c++/15/bits/version.h \
+  /usr/include/c++/15/bitset \
   /usr/include/c++/15/cassert \
   /usr/include/c++/15/cctype \
   /usr/include/c++/15/cerrno \
@@ -210,6 +223,7 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o: /home/kungugu/city
   /usr/include/c++/15/queue \
   /usr/include/c++/15/ranges \
   /usr/include/c++/15/ratio \
+  /usr/include/c++/15/regex \
   /usr/include/c++/15/semaphore \
   /usr/include/c++/15/set \
   /usr/include/c++/15/span \
@@ -395,18 +409,25 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o: /home/kungugu/city
   /usr/local/include/drogon/DrTemplateBase.h \
   /usr/local/include/drogon/HttpAppFramework.h \
   /usr/local/include/drogon/HttpBinder.h \
+  /usr/local/include/drogon/HttpClient.h \
   /usr/local/include/drogon/HttpController.h \
   /usr/local/include/drogon/HttpFilter.h \
   /usr/local/include/drogon/HttpMiddleware.h \
   /usr/local/include/drogon/HttpRequest.h \
   /usr/local/include/drogon/HttpResponse.h \
+  /usr/local/include/drogon/HttpSimpleController.h \
   /usr/local/include/drogon/HttpTypes.h \
   /usr/local/include/drogon/HttpViewData.h \
+  /usr/local/include/drogon/IOThreadStorage.h \
+  /usr/local/include/drogon/IntranetIpFilter.h \
+  /usr/local/include/drogon/LocalHostFilter.h \
   /usr/local/include/drogon/MultiPart.h \
   /usr/local/include/drogon/NotFound.h \
+  /usr/local/include/drogon/RateLimiter.h \
   /usr/local/include/drogon/RequestStream.h \
   /usr/local/include/drogon/Session.h \
   /usr/local/include/drogon/UploadFile.h \
+  /usr/local/include/drogon/drogon.h \
   /usr/local/include/drogon/drogon_callbacks.h \
   /usr/local/include/drogon/exports.h \
   /usr/local/include/drogon/nosql/RedisClient.h \
@@ -425,11 +446,22 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o: /home/kungugu/city
   /usr/local/include/drogon/orm/Row.h \
   /usr/local/include/drogon/orm/RowIterator.h \
   /usr/local/include/drogon/orm/SqlBinder.h \
+  /usr/local/include/drogon/plugins/AccessLogger.h \
+  /usr/local/include/drogon/plugins/GlobalFilters.h \
+  /usr/local/include/drogon/plugins/Hodor.h \
   /usr/local/include/drogon/plugins/Plugin.h \
+  /usr/local/include/drogon/plugins/PromExporter.h \
+  /usr/local/include/drogon/plugins/RealIpResolver.h \
+  /usr/local/include/drogon/plugins/SecureSSLRedirector.h \
+  /usr/local/include/drogon/plugins/SlashRemover.h \
   /usr/local/include/drogon/utils/FunctionTraits.h \
   /usr/local/include/drogon/utils/HttpConstraint.h \
   /usr/local/include/drogon/utils/Utilities.h \
   /usr/local/include/drogon/utils/coroutine.h \
+  /usr/local/include/drogon/utils/monitoring/Collector.h \
+  /usr/local/include/drogon/utils/monitoring/Metric.h \
+  /usr/local/include/drogon/utils/monitoring/Registry.h \
+  /usr/local/include/drogon/utils/monitoring/Sample.h \
   /usr/local/include/trantor/exports.h \
   /usr/local/include/trantor/net/AsyncStream.h \
   /usr/local/include/trantor/net/Certificate.h \
@@ -439,6 +471,7 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o: /home/kungugu/city
   /usr/local/include/trantor/net/TLSPolicy.h \
   /usr/local/include/trantor/net/TcpConnection.h \
   /usr/local/include/trantor/net/callbacks.h \
+  /usr/local/include/trantor/utils/AsyncFileLogger.h \
   /usr/local/include/trantor/utils/Date.h \
   /usr/local/include/trantor/utils/Funcs.h \
   /usr/local/include/trantor/utils/LockFreeQueue.h \
@@ -1002,45 +1035,13 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 
 /lib64/ld-linux-x86-64.so.2:
 
-/usr/local/include/trantor/utils/AsyncFileLogger.h:
-
-/usr/local/include/drogon/utils/monitoring/Sample.h:
-
-/usr/local/include/drogon/plugins/SlashRemover.h:
-
-/usr/local/include/drogon/plugins/RealIpResolver.h:
-
-/usr/local/include/drogon/plugins/PromExporter.h:
-
-/usr/local/include/drogon/plugins/Hodor.h:
-
-/usr/local/include/drogon/RateLimiter.h:
-
-/usr/local/include/drogon/IOThreadStorage.h:
-
-/usr/local/include/drogon/HttpClient.h:
-
-/usr/include/c++/15/regex:
-
-/usr/include/c++/15/bitset:
-
-/usr/include/c++/15/bits/regex_scanner.h:
-
-/usr/include/c++/15/bits/regex_executor.tcc:
-
-/usr/include/c++/15/bits/regex_executor.h:
-
-/usr/include/c++/15/bits/regex_compiler.tcc:
-
-/usr/include/c++/15/bits/regex_automaton.tcc:
-
-/usr/include/c++/15/bits/regex_automaton.h:
-
 /home/kungugu/city-events/city-events/backend/src/main.cpp:
 
 /usr/local/include/trantor/utils/Utilities.h:
 
 /usr/local/include/trantor/utils/LockFreeQueue.h:
+
+/usr/local/include/trantor/utils/AsyncFileLogger.h:
 
 /usr/local/include/trantor/net/callbacks.h:
 
@@ -1054,19 +1055,21 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 
 /usr/local/include/trantor/exports.h:
 
+/usr/local/include/drogon/utils/monitoring/Sample.h:
+
 /usr/local/include/drogon/utils/HttpConstraint.h:
 
 /usr/local/include/drogon/utils/FunctionTraits.h:
 
+/usr/local/include/drogon/plugins/SlashRemover.h:
+
+/usr/local/include/drogon/plugins/RealIpResolver.h:
+
+/usr/local/include/drogon/plugins/PromExporter.h:
+
 /usr/local/include/drogon/plugins/Plugin.h:
 
-/usr/lib/x86_64-linux-gnu/libsasl2.so.2:
-
-/usr/local/include/drogon/plugins/GlobalFilters.h:
-
-/usr/include/c++/15/bits/regex.tcc:
-
-/usr/local/include/drogon/orm/RowIterator.h:
+/usr/local/include/drogon/plugins/Hodor.h:
 
 /usr/local/include/drogon/orm/Row.h:
 
@@ -1086,17 +1089,17 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 
 /usr/local/include/drogon/RequestStream.h:
 
+/usr/local/include/drogon/RateLimiter.h:
+
+/usr/local/include/drogon/IOThreadStorage.h:
+
 /usr/local/include/drogon/HttpTypes.h:
-
-/usr/lib/x86_64-linux-gnu/libuuid.so:
-
-/usr/include/c++/15/bits/regex_error.h:
-
-/usr/local/include/drogon/HttpResponse.h:
 
 /usr/local/include/trantor/utils/Date.h:
 
 /usr/local/include/drogon/HttpMiddleware.h:
+
+/usr/local/include/drogon/HttpClient.h:
 
 /usr/local/include/drogon/HttpBinder.h:
 
@@ -1252,10 +1255,6 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 
 /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
 
-/usr/include/c++/15/bits/regex_compiler.h:
-
-/usr/include/x86_64-linux-gnu/bits/getopt_core.h:
-
 /usr/include/x86_64-linux-gnu/bits/floatn.h:
 
 /usr/include/x86_64-linux-gnu/bits/floatn-common.h:
@@ -1294,23 +1293,31 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 
 /usr/include/stdc-predef.h:
 
-/usr/include/x86_64-linux-gnu/sys/socket.h:
+/usr/include/semaphore.h:
 
-/usr/include/x86_64-linux-gnu/bits/types/struct_iovec.h:
+/usr/include/wctype.h:
 
-/usr/include/c++/15/bits/stl_set.h:
+/usr/include/sched.h:
 
-/usr/include/assert.h:
+/usr/include/pthread.h:
 
-/usr/include/jsoncpp/json/value.h:
+/usr/lib/x86_64-linux-gnu/libldap.so.2:
 
-/usr/include/c++/15/bits/stl_queue.h:
+/usr/include/locale.h:
 
-/usr/local/include/trantor/net/TcpConnection.h:
+/usr/include/linux/types.h:
 
-/usr/include/c++/15/bits/ranges_uninitialized.h:
+/usr/include/linux/posix_types.h:
 
-/usr/include/c++/15/cctype:
+/usr/include/linux/limits.h:
+
+/usr/lib/x86_64-linux-gnu/libgcc_s.so.1:
+
+/usr/include/linux/close_range.h:
+
+/usr/include/limits.h:
+
+/usr/include/libintl.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/__FILE.h:
 
@@ -1328,13 +1335,45 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 
 /usr/include/c++/15/bits/this_thread_sleep.h:
 
+/usr/include/c++/15/bits/regex_executor.h:
+
+/usr/include/c++/15/bits/regex_executor.tcc:
+
+/usr/lib/x86_64-linux-gnu/libuuid.so:
+
+/usr/local/include/drogon/HttpResponse.h:
+
+/usr/include/c++/15/bits/regex_error.h:
+
+/usr/include/c++/15/bits/regex_compiler.tcc:
+
+/usr/include/x86_64-linux-gnu/bits/getopt_core.h:
+
+/usr/include/c++/15/bits/regex_compiler.h:
+
+/usr/include/c++/15/bits/regex_automaton.tcc:
+
+/usr/lib/x86_64-linux-gnu/libsasl2.so.2:
+
+/usr/local/include/drogon/plugins/GlobalFilters.h:
+
+/usr/local/include/drogon/orm/RowIterator.h:
+
+/usr/include/c++/15/bits/regex.tcc:
+
+/usr/include/c++/15/initializer_list:
+
 /usr/include/c++/15/bits/refwrap.h:
 
 /usr/include/c++/15/bits/atomic_timed_wait.h:
 
 /usr/include/c++/15/type_traits:
 
-/usr/include/jsoncpp/json/reader.h:
+/usr/local/include/trantor/net/TcpConnection.h:
+
+/usr/include/c++/15/bits/ranges_uninitialized.h:
+
+/usr/include/c++/15/cctype:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o:
 
@@ -1348,9 +1387,9 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 
 /usr/include/x86_64-linux-gnu/bits/socket_type.h:
 
-/usr/include/c++/15/bits/stl_construct.h:
-
 /usr/include/c++/15/bits/semaphore_base.h:
+
+/usr/include/c++/15/bits/stl_construct.h:
 
 /usr/include/c++/15/bits/ranges_algobase.h:
 
@@ -1450,10 +1489,6 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 
 /usr/include/asm-generic/errno-base.h:
 
-/usr/include/c++/15/bits/regex_constants.h:
-
-/usr/include/c++/15/bits/formatfwd.h:
-
 /usr/local/include/drogon/exports.h:
 
 /usr/include/c++/15/bits/fs_path.h:
@@ -1467,10 +1502,6 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 /usr/include/c++/15/bits/istream.tcc:
 
 /usr/include/c++/15/bits/allocated_ptr.h:
-
-/usr/include/c++/15/bits/stl_multiset.h:
-
-/usr/include/c++/15/bits/unicode.h:
 
 /usr/include/c++/15/bits/ios_base.h:
 
@@ -1512,13 +1543,21 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 
 /usr/include/c++/15/typeinfo:
 
-/usr/include/c++/15/bits/regex.h:
+/usr/include/c++/15/bits/formatfwd.h:
 
-/usr/include/x86_64-linux-gnu/bits/types/sigset_t.h:
+/usr/include/c++/15/bits/regex_constants.h:
 
-/usr/include/asm-generic/types.h:
+/usr/include/strings.h:
 
-/usr/include/asm-generic/bitsperlong.h:
+/usr/include/c++/15/bits/exception.h:
+
+/usr/include/c++/15/ostream:
+
+/usr/include/c++/15/bits/regex_automaton.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/struct_sched_param.h:
+
+/usr/include/asm-generic/errno.h:
 
 /usr/include/c++/15/bits/align.h:
 
@@ -1534,19 +1573,17 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 
 /usr/include/c++/15/bits/fs_ops.h:
 
-/usr/include/c++/15/bits/stl_multimap.h:
-
-/usr/include/c++/15/bits/shared_ptr_base.h:
-
-/usr/include/c++/15/bits/stl_uninitialized.h:
-
 /usr/include/arpa/inet.h:
 
-/usr/lib/x86_64-linux-gnu/libmvec.so.1:
+/usr/include/c++/15/bits/chrono_io.h:
 
-/usr/include/c++/15/bits/stl_iterator_base_types.h:
+/usr/include/c++/15/stack:
 
-/usr/include/c++/15/queue:
+/usr/include/c++/15/bit:
+
+/usr/include/c++/15/bits/allocator.h:
+
+/usr/include/asm-generic/posix_types.h:
 
 /usr/local/include/drogon/orm/DbConfig.h:
 
@@ -1554,17 +1591,11 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 
 /usr/include/c++/15/bits/charconv.h:
 
-/usr/include/x86_64-linux-gnu/bits/types/struct_sched_param.h:
-
-/usr/include/asm-generic/errno.h:
-
 /usr/lib/x86_64-linux-gnu/libm.so.6:
 
 /usr/include/x86_64-linux-gnu/bits/locale.h:
 
 /usr/include/c++/15/bits/basic_ios.h:
-
-/usr/include/linux/limits.h:
 
 /usr/include/x86_64-linux-gnu/bits/sched.h:
 
@@ -1580,11 +1611,17 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 
 /usr/include/c++/15/array:
 
-/usr/include/c++/15/bits/stl_raw_storage_iter.h:
-
-/usr/include/c++/15/bits/ranges_util.h:
-
 /usr/include/c++/15/tuple:
+
+/usr/include/x86_64-linux-gnu/bits/types/sigset_t.h:
+
+/usr/include/asm-generic/types.h:
+
+/usr/include/asm-generic/bitsperlong.h:
+
+/usr/include/c++/15/bits/regex.h:
+
+/usr/include/c++/15/ranges:
 
 /usr/local/include/drogon/utils/monitoring/Metric.h:
 
@@ -1642,21 +1679,23 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 
 /usr/include/c++/15/bits/basic_ios.tcc:
 
+/usr/include/assert.h:
+
+/usr/include/c++/15/bits/ranges_util.h:
+
+/usr/include/c++/15/bits/stl_raw_storage_iter.h:
+
+/usr/include/jsoncpp/json/value.h:
+
 /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
 
 /usr/include/c++/15/bits/stl_iterator_base_funcs.h:
 
 /usr/include/c++/15/ext/atomicity.h:
 
-/usr/include/limits.h:
-
 /usr/include/c++/15/bits/char_traits.h:
 
 /usr/include/alloca.h:
-
-/usr/include/c++/15/stack:
-
-/usr/include/c++/15/bits/chrono_io.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h:
 
@@ -1678,9 +1717,7 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 
 /usr/include/c++/15/bits/fs_dir.h:
 
-/usr/include/wctype.h:
-
-/usr/include/sched.h:
+/usr/include/c++/15/bits/regex_scanner.h:
 
 /usr/include/c++/15/backward/binders.h:
 
@@ -1710,16 +1747,6 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 
 /usr/include/c++/15/bits/utility.h:
 
-/usr/lib/x86_64-linux-gnu/libgcc_s.so.1:
-
-/usr/include/linux/close_range.h:
-
-/usr/include/c++/15/bits/exception_defines.h:
-
-/usr/include/c++/15/backward/auto_ptr.h:
-
-/usr/include/c++/15/bits/stl_heap.h:
-
 /usr/local/include/drogon/orm/Field.h:
 
 /usr/local/include/drogon/nosql/RedisSubscriber.h:
@@ -1732,16 +1759,6 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 
 /usr/include/c++/15/bits/unordered_set.h:
 
-/usr/include/c++/15/initializer_list:
-
-/usr/include/c++/15/bits/allocator.h:
-
-/usr/include/asm-generic/posix_types.h:
-
-/usr/include/c++/15/bit:
-
-/usr/include/pthread.h:
-
 /usr/include/x86_64-linux-gnu/bits/errno.h:
 
 /usr/include/c++/15/bits/ranges_algo.h:
@@ -1753,6 +1770,46 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 /usr/include/c++/15/bits/hashtable.h:
 
 /usr/include/c++/15/iterator:
+
+/usr/include/c++/15/bits/exception_defines.h:
+
+/usr/include/c++/15/backward/auto_ptr.h:
+
+/usr/include/c++/15/bits/stl_heap.h:
+
+/usr/lib/x86_64-linux-gnu/libmvec.so.1:
+
+/usr/include/c++/15/bits/stl_iterator_base_types.h:
+
+/usr/include/c++/15/queue:
+
+/usr/lib/x86_64-linux-gnu/libkeyutils.so.1:
+
+/usr/include/linux/stddef.h:
+
+/usr/include/c++/15/bits/locale_classes.h:
+
+/usr/include/c++/15/bits/stl_map.h:
+
+/usr/include/c++/15/bits/shared_ptr_base.h:
+
+/usr/include/c++/15/bits/stl_uninitialized.h:
+
+/usr/include/c++/15/bits/stl_multimap.h:
+
+/usr/include/c++/15/bits/unicode.h:
+
+/usr/include/c++/15/bits/stl_multiset.h:
+
+/usr/include/jsoncpp/json/reader.h:
+
+/usr/include/c++/15/bits/stl_queue.h:
+
+/usr/include/x86_64-linux-gnu/sys/socket.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/struct_iovec.h:
+
+/usr/include/c++/15/bits/stl_set.h:
 
 /usr/include/c++/15/bits/deque.tcc:
 
@@ -1820,6 +1877,14 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 
 /usr/include/c++/15/bits/uses_allocator_args.h:
 
+/usr/include/c++/15/bitset:
+
+/usr/local/include/drogon/orm/SqlBinder.h:
+
+/usr/include/netinet/in.h:
+
+/usr/include/c++/15/cerrno:
+
 /usr/include/c++/15/bits/cpp_type_traits.h:
 
 /usr/include/jsoncpp/json/forwards.h:
@@ -1855,8 +1920,6 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 /usr/include/c++/15/condition_variable:
 
 /usr/include/c++/15/ext/alloc_traits.h:
-
-/usr/include/linux/types.h:
 
 /usr/include/c++/15/bits/regex_scanner.tcc:
 
@@ -1914,23 +1977,13 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 
 /usr/include/c++/15/numbers:
 
-/usr/include/semaphore.h:
-
 /usr/include/c++/15/bits/predefined_ops.h:
 
 /usr/include/c++/15/optional:
 
-/usr/include/strings.h:
-
-/usr/include/c++/15/bits/exception.h:
-
-/usr/include/c++/15/ostream:
-
 /usr/include/c++/15/pstl/execution_defs.h:
 
 /usr/include/c++/15/pstl/pstl_config.h:
-
-/usr/include/c++/15/ranges:
 
 /usr/local/include/drogon/Cookie.h:
 
@@ -1939,6 +1992,8 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 /usr/include/c++/15/stdexcept:
 
 /usr/include/c++/15/ratio:
+
+/usr/include/c++/15/regex:
 
 /usr/include/c++/15/semaphore:
 
@@ -1983,25 +2038,3 @@ CMakeFiles/backend.dir/src/controllers/EventController.cpp.o:
 /usr/include/jsoncpp/json/version.h:
 
 /usr/include/jsoncpp/json/writer.h:
-
-/usr/include/libintl.h:
-
-/usr/include/linux/posix_types.h:
-
-/usr/lib/x86_64-linux-gnu/libkeyutils.so.1:
-
-/usr/include/c++/15/bits/stl_map.h:
-
-/usr/include/c++/15/bits/locale_classes.h:
-
-/usr/include/linux/stddef.h:
-
-/usr/lib/x86_64-linux-gnu/libldap.so.2:
-
-/usr/include/locale.h:
-
-/usr/local/include/drogon/orm/SqlBinder.h:
-
-/usr/include/c++/15/cerrno:
-
-/usr/include/netinet/in.h:
