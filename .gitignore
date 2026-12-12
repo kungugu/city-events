@@ -1,2 +1,3 @@
 backend/build/
 backend/config.json
+config.for-dev.json
