@@ -7,6 +7,7 @@ export interface Category {
 }
 
 export interface Event {
+  imageUrl?: string;
   id: number;
   title: string;
   description: string;
