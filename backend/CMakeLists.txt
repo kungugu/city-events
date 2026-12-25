@@ -14,3 +14,13 @@ add_executable(backend
 )
 
 target_link_libraries(backend PRIVATE Drogon::Drogon)
+
+enable_testing()
+
+add_executable(unit_tests
+    tests/unit/test_event_validation.cpp
+)
+
+target_link_libraries(unit_tests PRIVATE Drogon::Drogon)
+
+add_test(NAME UnitTests COMMAND unit_tests)
